@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: data
+  datasource:
+    # 修改为连接game数据库
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/game?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: 123456
+
+  jpa:
+    hibernate:
+      # 自动更新数据库表结构
+      ddl-auto: update
+    # 显示SQL语句，方便调试
+    show-sql: true
+    properties:
+      hibernate:
+        # 格式化SQL输出
+        format_sql: true
+    # 数据库方言
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+# MyBatis配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.data.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
